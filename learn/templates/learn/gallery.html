@@ -1,68 +1,52 @@
 {% extends 'learn/base.html' %}
+{% load static %}
 
 {% block content %}
 
-
-{% load static %}
-
+<!-- 🌸 Gallery Title -->
 <div class="container my-5 text-center">
-    <div class="d-flex align-items-center justify-content-center gap-3 mb-3">
-        
+    <div class="d-flex align-items-center justify-content-center gap-3 mb-3 flex-wrap">
         <h2 style="font-size: 2.5rem; font-weight: 700; color: red; margin:0; position: relative;">
             Gallery
             <span style="display: block; width: 60px; height: 4px; background-color: #df0fa4; margin: 5px auto 0;"></span>
         </h2>
         <img src="{% static 'learn/blue bee 4.png' %}" alt="Logo" style="width:60px; height:60px; object-fit: contain;">
     </div>
-
     <p class="mt-3" style="font-size: 1.25rem; color: #1d7d8e;">
-        " A beautiful life is a collection of <br> unforgettable moments "
+        "A beautiful life is a collection of <br> unforgettable moments"
     </p>
 </div>
 
-  <!-- Gallery Content -->
-
-
-   <div class="container my-5 py-5" style="background:#f4e1c1; border-radius:15px;">
+<!-- 📜 Content Section: Tamil + English -->
+<div class="container my-5 py-5" style="background:#f4e1c1; border-radius:15px;">
     <div class="row mt-3">
-        <!-- Left: Tamil Content -->
-        <div class="col-md-6 text-start">
+        <!-- Tamil Content -->
+        <div class="col-md-6 text-start mb-3">
             <h4 style="font-size:2rem; font-weight:700; color:#d63e2a;">{{ content.title }}</h4>
             <p style="font-size:1.25rem; color:#333; line-height:1.6;">{{ content.subtitle_tamil }}</p>
         </div>
 
-        <!-- Right: English Content -->
-        <div class="col-md-6 text-start">
+        <!-- English Content -->
+        <div class="col-md-6 text-start mb-3">
             <h4 style="font-size:2rem; font-weight:700; color:#d63e2a;">&nbsp;</h4>
             <p style="font-size:1.25rem; color:#333; line-height:1.6;">{{ content.subtitle_english }}</p>
         </div>
     </div>
 </div>
 
-
-
-
-
-
+<!-- 🏗 Foundation Stone Laying -->
 <div class="container my-5 text-center">
-    
-    <div class="d-flex align-items-center justify-content-center gap-3 mb-2">
-        
+    <div class="d-flex align-items-center justify-content-center gap-3 mb-2 flex-wrap">
         <img src="{% static 'learn/green bee 4.png' %}" alt="Logo" style="width:60px; height:60px;">
-       
-        <h2 style="font-size: 2rem; font-weight: 700; margin:0;color: #eb1a1a;">Foundation Stone Laying  Ceremoney</h2>
+        <h2 style="font-size: 2rem; font-weight: 700; margin:0;color: #eb1a1a;">Foundation Stone Laying Ceremony</h2>
     </div>
-
-   
     <p style="font-size: 1.2rem; color: #eb1a1a; margin-top:5px;">
-        Held on 16.06.2024 at Bungalow surandai
+        Held on 16.06.2024 at Bungalow Surandai
     </p>
 </div>
 
-
-
+<!-- 🎥 Video Section -->
 <div class="container my-5 text-center">
-    <!-- <h2 class="mb-4" style="color:#df0fa4; font-weight:700;">{{ video_section.title }}</h2> -->
     {% if video_section.video %}
         <video width="80%" controls style="border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,0.3);">
             <source src="{{ video_section.video.url }}" type="video/mp4">
@@ -76,17 +60,13 @@
     {% endif %}
 </div>
 
-
-
-
-
+<!-- 📷 Image Containers -->
 <div class="container my-5 text-center">
     <span style="display: block; width: 60px; height: 4px; background-color: #df0fa4; margin: 5px auto 20px;"></span>
-
     <div class="row">
         {% for item in containers %}
         <div class="col-md-4 mb-4">
-            <div class="card shadow-sm" style="border:none;">
+            <div class="card shadow-sm" style="border:none; border-radius:10px;">
                 {% if item.image %}
                 <img src="{{ item.image.url }}" alt="{{ item.title }}" class="img-fluid rounded" style="height:250px; object-fit:cover;">
                 {% endif %}
@@ -99,24 +79,17 @@
     </div>
 </div>
 
-
-
-
-
+<!-- 🎬 Additional Videos -->
 <div class="container my-5 text-center">
     <span style="display: block; width: 60px; height: 4px; background-color: #df0fa4; margin: 5px auto 20px;"></span>
-
     {% for item in videos %}
     <div class="my-5">
-        <!-- Video -->
         {% if item.video %}
         <video controls style="width:80%; max-width:800px; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.2);">
             <source src="{{ item.video.url }}" type="video/mp4">
             Your browser does not support the video tag.
         </video>
         {% endif %}
-
-        <!-- Description -->
         {% if item.description %}
         <p class="mt-3" style="font-size:1.2rem; color:#333; max-width:800px; margin:auto;">
             {{ item.description }}
@@ -126,37 +99,20 @@
     {% endfor %}
 </div>
 
-
-
-
-
-
-<!-- Kural Section -->
+<!-- 📜 Kural Section -->
 <div class="container my-5 py-5" style="background-color:#f4e1c1; border-radius:15px;">
     {% for kural in kurals %}
     <div class="row mb-5 align-items-center">
-        <!-- Left: English Kural -->
-        <div class="col-md-6 text-center">
-            <div >
-                <p style="font-size:1.3rem; color:#333; line-height:1.8;">{{ kural.english_kural }}</p>
-            </div>
+        <!-- English Kural -->
+        <div class="col-md-6 text-center mb-3">
+            <p style="font-size:1.3rem; color:#333; line-height:1.8;">{{ kural.english_kural }}</p>
         </div>
-
-        <!-- Right: Tamil Kural -->
-        <div class="col-md-6 text-center">
-            <div  >
-                <p style="font-size:1.3rem; color:#333; line-height:1.8;">{{ kural.tamil_kural }}</p>
-            </div>
+        <!-- Tamil Kural -->
+        <div class="col-md-6 text-center mb-3">
+            <p style="font-size:1.3rem; color:#333; line-height:1.8;">{{ kural.tamil_kural }}</p>
         </div>
     </div>
     {% endfor %}
 </div>
 
-
-
-</div>
-
-
 {% endblock %}
-
-

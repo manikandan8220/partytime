@@ -1,69 +1,41 @@
 {% extends 'learn/base.html' %}
-
 {% load static %}
 
 {% block content %}
 
-
+<!-- 🎯 Donate Page Title + Logo -->
 <div class="container my-5 text-center">
-
-    <!-- Title + Image (Same Line) -->
     <div class="d-flex align-items-center justify-content-center gap-3 mb-3 flex-wrap">
         <h2 style="font-size: 2.5rem; font-weight: 700; color: #f61919; margin:0;">
             Donate
         </h2>
-        
-
-        <!-- Static Image -->
         <img src="{% static 'learn/yellow bee 7.png' %}" 
-             alt="Advisor Logo"
+             alt="Logo"
              style="width:80px; height:80px; object-fit:contain;">
     </div>
-
-    <!-- Subcontent Below -->
     <p style="font-size:25px; color:#159bbd; max-width:800px; margin:0 auto;">
         Let us all come together to make our children <br>
-        aspire and prosper .For a better future!
+        aspire and prosper. For a better future!
     </p>
-
-    <!-- Optional: Divider line -->
-    
 </div>
 
-
-
-
-
-
-
-
-
-
+<!-- 🔹 Comment / Card Section -->
 <div class="container my-5 py-5">
-
-    <!-- 🔸 Comment Blocks -->
     <div class="row g-4 justify-content-center">
         {% for comment in comments %}
-        <div class="col-md-5 d-flex align-items-stretch"> 
+        <div class="col-md-5 d-flex align-items-stretch">
             <div class="card shadow border-0 w-100 p-4 text-center"
                  style="border-radius: 15px; min-height: 500px; display: flex; flex-direction: column; justify-content: space-between;">
-
-                <!-- 🏷️ Title -->
-                <h4 style="color: #f61919; text-decoration: underline; text-decoration-color: #f61919;"
-                    class="fw-bold mb-3">
+                <h4 style="color: #f61919; text-decoration: underline; text-decoration-color: #f61919;" class="fw-bold mb-3">
                     {{ comment.title }}
                 </h4>
-
-                <!-- 📄 Subcontent -->
                 <p class="mb-4" style="font-size:1.05rem; color:#444; flex-grow:1;">
                     {{ comment.subcontent }}
                 </p>
-
-                <!-- 🖼️ Image -->
                 {% if comment.image %}
-                    <img src="{{ comment.image.url }}" alt="{{ comment.title }}"
-                         class="img-fluid rounded shadow-sm mx-auto"
-                         style="max-height:300px; width:auto; object-fit:cover; border-radius:10px;">
+                <img src="{{ comment.image.url }}" alt="{{ comment.title }}"
+                     class="img-fluid rounded shadow-sm mx-auto"
+                     style="max-height:300px; width:auto; object-fit:cover; border-radius:10px;">
                 {% endif %}
             </div>
         </div>
@@ -71,103 +43,76 @@
     </div>
 </div>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+<!-- 🔹 Advisors Section -->
 <div class="container my-5 py-5" style="background:#f4e1c1; border-radius:15px;">
-   
-    <!-- 🔸 Two-column layout -->
     <div class="row">
         {% for advisor in advisors %}
-        <!-- English Kural -->
         <div class="col-md-6 mb-4">
-            <div >
-                <p style="color:#333; font-size:1.3rem; line-height:1.8; margin:0;">
-                    {{ advisor.english_kural }}
-                </p>
-            </div>
+            <p style="color:#333; font-size:1.3rem; line-height:1.8; margin:0;">
+                {{ advisor.english_kural }}
+            </p>
         </div>
-
-        <!-- Tamil Kural -->
         <div class="col-md-6 mb-4">
-            <div >
-                <p style="color:#333; font-size:1.3rem; line-height:1.8; margin:0;">
-                    {{ advisor.tamil_kural }}
-                </p>
-            </div>
+            <p style="color:#333; font-size:1.3rem; line-height:1.8; margin:0;">
+                {{ advisor.tamil_kural }}
+            </p>
         </div>
         {% endfor %}
     </div>
 </div>
 
+<!-- 🔹 Animated Blocks Section -->
+<style>
+@keyframes slideFromLeft { 0% { opacity:0; transform: translateX(-100px); } 100% { opacity:1; transform: translateX(0); } }
+@keyframes slideFromRight { 0% { opacity:0; transform: translateX(100px); } 100% { opacity:1; transform: translateX(0); } }
 
+.left-slide { animation: slideFromLeft 1s ease-out forwards; opacity: 0; }
+.right-slide { animation: slideFromRight 1s ease-out forwards; opacity: 0; }
+.right-slide > div { animation-delay: 0.2s; }
 
-
-
-
-
-
+@media (max-width: 768px) {
+    .left-slide, .right-slide { animation: none; opacity: 1; }
+}
+</style>
 
 <div class="container my-5 py-4">
+    {% for block in blocks %}
+    <div class="row align-items-center mb-5">
+        <!-- Left Image -->
+        <div class="col-md-6 text-center left-slide">
+            {% if block.image %}
+            <img src="{{ block.image.url }}" alt="Block Image"
+                 class="img-fluid rounded shadow" style="max-height:420px; object-fit:cover;">
+            {% endif %}
+        </div>
 
-  {% for block in blocks %}
-  <div class="row align-items-center mb-5">
-    <!-- Left: Big Image -->
-    <div class="col-md-6 text-center">
-      {% if block.image %}
-        <img src="{{ block.image.url }}" alt="Block Image"
-             class="img-fluid rounded shadow" style="max-height:420px;object-fit:cover;">
-      {% endif %}
+        <!-- Right Content -->
+        <div class="col-md-6 text-start right-slide">
+            <div class="d-flex align-items-center mb-3">
+                <img src="{% static 'learn/green bee 6.png' %}" alt="Logo"
+                     style="width:60px; height:60px; margin-right:10px;">
+            </div>
+            {% if block.subcontent1 %}
+            <div class="mb-4">
+                <p class="mb-1" style="font-size:25px; color:#333;">{{ block.subcontent1 }}</p>
+                <h6 style="color:red; font-size:25px;">{{ block.name1 }}</h6>
+            </div>
+            {% endif %}
+            {% if block.subcontent2 %}
+            <div class="mb-4">
+                <p class="mb-1" style="font-size:25px; color:#333;">{{ block.subcontent2 }}</p>
+                <h6 style="color:red; font-size:25px;">{{ block.name2 }}</h6>
+            </div>
+            {% endif %}
+            {% if block.subcontent3 %}
+            <div class="mb-4">
+                <p class="mb-1" style="font-size:25px; color:#333;">{{ block.subcontent3 }}</p>
+                <h6 style="color:red; font-size:25px;">{{ block.name3 }}</h6>
+            </div>
+            {% endif %}
+        </div>
     </div>
-
-    <!-- Right: Subcontents + Names + Static Logo -->
-    <div class="col-md-6 text-start">
-      <div class="d-flex align-items-center mb-3 ">
-        <img src="{% static 'learn/green bee 6.png' %}" alt="Logo"
-             style="width:60px; height:60px; margin-right:10px;" class="text-center">
-      </div>
-
-      {% if block.subcontent1 %}
-        <div class="mb-4">
-          <p class="mb-1" style="font-size:25px; color:#333;">{{ block.subcontent1 }}</p>
-          <h6 style="color: red; font-size: 25px;">{{ block.name1 }}</h6>
-        </div>
-      {% endif %}
-
-      {% if block.subcontent2 %}
-        <div class="mb-4">
-          <p class="mb-1" style="font-size:25px;  color:#333;">{{ block.subcontent2 }}</p>
-          <h6 style="color: red;  font-size: 25px;">{{ block.name2 }}</h6>
-        </div>
-      {% endif %}
-
-      {% if block.subcontent3 %}
-        <div class="mb-4">
-          <p class="mb-1" style="font-size:25px;  color:#333;">{{ block.subcontent3 }}</p>
-          <h6 style="color: red;  font-size: 25px;">{{ block.name3 }}</h6>
-        </div>
-      {% endif %}
-    </div>
-  </div>
-  {% endfor %}
+    {% endfor %}
 </div>
+
 {% endblock %}

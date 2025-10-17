@@ -30,14 +30,23 @@ class OurStoryAdmin(admin.ModelAdmin):
     list_display = ('title', 'subtitle_ta', 'subtitle_en')
     fields = ('title', 'subtitle_ta', 'subtitle_en')
 
+# ...........
 
 from django.contrib import admin
-from .models import StorySection
+from .models import PartyHall
 
-@admin.register(StorySection)
-class StorySectionAdmin(admin.ModelAdmin):
-    list_display = ('title',)
-    fields = ('title', 'left_image', 'right_content')
+@admin.register(PartyHall)
+class PartyHallAdmin(admin.ModelAdmin):
+    list_display = ('title', 'capacity')
+    fieldsets = (
+        ("Hall Details", {
+            'fields': ('title', 'description', 'capacity')
+        }),
+        ("Images", {
+            'fields': ('main_image', 'side_image1', 'side_image2')
+        }),
+    )
+
 
 
 from django.contrib import admin

@@ -1,17 +1,17 @@
 from django.shortcuts import render
-from .models import NavbarConfig, OurStory, StorySection, ContainerSection, Footer
+from .models import NavbarConfig, OurStory, ContainerSection, Footer ,PartyHall
 
 def ourstory_view(request):
     navbar = NavbarConfig.objects.first()
     story = OurStory.objects.first()
-    story_section = StorySection.objects.first()
+    halls = PartyHall.objects.all().order_by('id') 
     containers = ContainerSection.objects.all().order_by("order")[:6]
     footer = Footer.objects.last()
 
     context = {
         "navbar": navbar,
         "story": story,
-        "story_section": story_section,
+        'partyhalls': halls,
         "containers": containers,
         "footer": footer,
     }

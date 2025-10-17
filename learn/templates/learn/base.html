@@ -14,9 +14,40 @@
   body {
     margin: 0;
     min-height: 100vh;
-    background: linear-gradient(to bottom, #87CEEB, #ffffff);
     font-family: 'Poppins', sans-serif;
     overflow-x: hidden;
+    background: linear-gradient(to bottom, #87CEEB, #ffffff);
+  }
+
+  /* ☁️ Cloud container */
+  .clouds-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 25vh;
+    overflow: hidden;
+    z-index: 0; /* behind navbar */
+    pointer-events: none;
+  }
+
+  .cloud {
+    position: absolute;
+    background: #fff;
+    border-radius: 50px;
+    opacity: 0.85;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+    animation: floatClouds linear infinite;
+  }
+
+  /* Cloud sizes */
+  .cloud-small { width: 80px; height: 50px; top: 10%; animation-duration: 60s; }
+  .cloud-medium { width: 150px; height: 80px; top: 20%; animation-duration: 90s; }
+  .cloud-large { width: 250px; height: 120px; top: 5%; animation-duration: 120s; }
+
+  @keyframes floatClouds {
+    0% { transform: translateX(-300px); }
+    100% { transform: translateX(110vw); }
   }
 
   /* 🌈 Navbar */
@@ -27,18 +58,11 @@
     border-radius: 20px;
     box-shadow: 0 6px 15px rgba(0,0,0,0.25);
     padding: 0.8rem 1rem;
-    position: sticky;
-    top: 10px;
-    z-index: 10;
+    z-index: 1; /* above clouds */
   }
 
-  /* 🪶 Logo */
-  .navbar-brand img {
-    height: 60px;
-    max-height: 10vh;
-  }
+  .navbar-brand img { height: 60px; max-height: 10vh; }
 
-  /* ✨ Nav links */
   .navbar-custom .nav-link {
     position: relative;
     display: inline-block;
@@ -50,7 +74,6 @@
     font-size: 1rem;
   }
 
-  /* Hover effect - small glowing dot below */
   .navbar-custom .nav-link::after {
     content: '';
     position: absolute;
@@ -68,7 +91,6 @@
     transform: translateX(-50%) scale(1);
   }
 
-  /* 🎀 Connect button */
   .navbar-custom .btn-connect {
     background: transparent;
     border: 2px solid #fff;
@@ -85,7 +107,6 @@
     color: #ff2b7d;
   }
 
-  /* 🧭 Navbar toggler for mobile */
   .navbar-toggler {
     border: none;
     outline: none;
@@ -95,64 +116,42 @@
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='white' viewBox='0 0 30 30'%3E%3Cpath stroke='white' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
   }
 
-  /* ✅ Responsive Design */
+  /* Responsive */
   @media (max-width: 992px) {
-    .navbar-custom {
-      width: 95%;
-      border-radius: 15px;
-      padding: 0.6rem 1rem;
-    }
-
-    .navbar-nav {
-      text-align: center;
-      background: #ff2b7d;
-      border-radius: 10px;
-      margin-top: 10px;
-      padding: 10px 0;
-    }
-
-    .nav-item {
-      margin: 5px 0;
-    }
-
-    .btn-connect {
-      margin-top: 8px;
-    }
-
-    .navbar-brand img {
-      height: 50px;
-    }
+    .navbar-custom { width: 95%; border-radius: 15px; padding: 0.6rem 1rem; }
+    .navbar-nav { text-align: center; background: #ff2b7d; border-radius: 10px; margin-top: 10px; padding: 10px 0; }
+    .nav-item { margin: 5px 0; }
+    .btn-connect { margin-top: 8px; }
+    .navbar-brand img { height: 50px; }
   }
 
   @media (max-width: 576px) {
-    .navbar-custom {
-      width: 100%;
-      border-radius: 0;
-      margin: 0;
-    }
-
-    .navbar-brand img {
-      height: 40px;
-    }
-
-    .btn-connect {
-      padding: 6px 10px;
-      font-size: 0.9rem;
-    }
-
-    .navbar-custom .nav-link {
-      font-size: 0.95rem;
-    }
+    .navbar-custom { width: 100%; border-radius: 0; margin: 0; }
+    .navbar-brand img { height: 40px; }
+    .btn-connect { padding: 6px 10px; font-size: 0.9rem; }
+    .navbar-custom .nav-link { font-size: 0.95rem; }
   }
+
+  /* Add top margin so content is not hidden behind clouds */
+  .page-content { margin-top: 30vh; padding: 2rem; }
 </style>
+</head>
+<body>
+
+<!-- ☁️ Clouds -->
+<div class="clouds-container">
+  <div class="cloud cloud-small" style="left: -150px;"></div>
+  <div class="cloud cloud-medium" style="left: -300px;"></div>
+  <div class="cloud cloud-large" style="left: -500px;"></div>
+  <div class="cloud cloud-small" style="left: -800px;"></div>
+  <div class="cloud cloud-medium" style="left: -1000px;"></div>
+</div>
 
 <!-- 🌈 Navbar -->
 <nav class="navbar navbar-expand-lg navbar-custom shadow-sm">
   <div class="container-fluid">
     {% if navbar.logo %}
-      <a class="navbar-brand me-4" href="/">
-        <img src="{{ navbar.logo.url }}" alt="Logo">
-      </a>
+      <a class="navbar-brand me-4" href="/"><img src="{{ navbar.logo.url }}" alt="Logo"></a>
     {% else %}
       <a class="navbar-brand fw-bold text-white me-4" href="/" style="font-size:1.6rem;">PlayLearn</a>
     {% endif %}
@@ -163,20 +162,17 @@
 
     <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
       <ul class="navbar-nav align-items-center gap-lg-3">
-        <li class="nav-item"><a class="nav-link" href="/ourstory/">{{ navbar.our_story|default:"Our Story" }}</a></li>
-        <li class="nav-item"><a class="nav-link" href="/activities/">{{ navbar.activities|default:"Activities" }}</a></li>
-        <li class="nav-item"><a class="nav-link" href="/partytime/">{{ navbar.party_time|default:"Party Time" }}</a></li>
-        <li class="nav-item"><a class="nav-link" href="/gallery/">{{ navbar.gallery|default:"Gallery" }}</a></li>
-        <li class="nav-item"><a class="nav-link" href="/advisor/">{{ navbar.advisor|default:"Advisor" }}</a></li>
-        <li class="nav-item"><a class="nav-link" href="/donate/">{{ navbar.donate|default:"Donate" }}</a></li>
-        <li class="nav-item">
-          <a class="btn btn-connect" href="/contact/">{{ navbar.lets_connect|default:"Let's Connect" }}</a>
-        </li>
+        <li class="nav-item"><a class="nav-link" href="/ourstory/">Our Story</a></li>
+        <li class="nav-item"><a class="nav-link" href="/activities/">Activities</a></li>
+        <li class="nav-item"><a class="nav-link" href="/partytime/">Party Time</a></li>
+        <li class="nav-item"><a class="nav-link" href="/gallery/">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="/advisor/">Advisor</a></li>
+        <li class="nav-item"><a class="nav-link" href="/donate/">Donate</a></li>
+        <li class="nav-item"><a class="btn btn-connect" href="/contact/">Let's Connect</a></li>
       </ul>
     </div>
   </div>
 </nav>
-
 
 
   {% block content %}{% endblock %}

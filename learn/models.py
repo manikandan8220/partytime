@@ -16,6 +16,9 @@ class NavbarConfig(models.Model):
         return "Navbar Configuration"
 
 
+
+#.............. our story.....................
+
 from django.db import models
 class OurStory(models.Model):
     title = models.CharField("Title", max_length=200)
@@ -25,15 +28,23 @@ class OurStory(models.Model):
     def __str__(self):
         return self.title
 
+# ............
+
 
 from django.db import models
-class StorySection(models.Model):
-    title = models.CharField("Title", max_length=200)
-    left_image = models.ImageField("Left Image", upload_to="storysection_images/")
-    right_content = models.TextField("Right Content")
+class PartyHall(models.Model):
+    title = models.CharField("Hall Title", max_length=200)
+    description = models.TextField("Hall Description")
+
+    main_image = models.ImageField("Main Hall Image", upload_to="partyhall/")
+    side_image1 = models.ImageField("Side Image 1", upload_to="partyhall/", blank=True, null=True)
+    side_image2 = models.ImageField("Side Image 2", upload_to="partyhall/", blank=True, null=True)
+
+    capacity = models.CharField("Capacity / Info", max_length=100, blank=True, null=True)
 
     def __str__(self):
         return self.title
+
 
 
 from django.db import models
@@ -53,10 +64,10 @@ class ContainerSection(models.Model):
         return f"{self.order}. {self.name} ({self.topic})"
 
 
+#.............. Footer.....................
 
 
 from django.db import models
-
 class Footer(models.Model):
     logo = models.ImageField(upload_to="footer_logos/", blank=True, null=True)
     play_learn_title = models.CharField(max_length=100, default="Play & Learn")
