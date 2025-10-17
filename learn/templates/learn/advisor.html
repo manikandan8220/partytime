@@ -1,0 +1,108 @@
+{% extends 'learn/base.html' %}
+
+{% load static %}
+
+{% block content %}
+
+
+<div class="container my-5">
+
+    <!-- 🔹 Row 1: Image + Title -->
+<div class="d-flex align-items-center justify-content-center gap-4 mb-4 flex-wrap">
+    <img src="{% static 'learn/pink bee 5.png' %}" 
+         alt="Main" 
+         style="width:80px; height:80px; border-radius:10px; object-fit:cover;">
+    <h4 style="color:#ed1313; font-weight:600; margin:0; font-size:1.8rem;">
+        Board Of Advisors
+    </h4>
+</div>
+
+<!-- 🔹 Row 2: Content with Inline Image -->
+<div class="d-flex justify-content-center align-items-center flex-wrap gap-4 mb-5">
+    <!-- Text -->
+    <p style="font-size:25px; color:#1fa0ac; line-height:1.8; margin:0; max-width:600px; text-align:center;">
+       "The Advisor's role is to fully manage <br>
+        out of the trees to see the forest."
+    </p>
+
+    <!-- Image next to text -->
+    <img src="{% static 'learn/advisors animation.png' %}" 
+         alt="Side Image"
+         style="width:150px; height:auto; border-radius:15px; box-shadow:0 4px 8px rgba(0,0,0,0.2); object-fit:cover;">
+</div>
+
+
+    
+
+
+
+
+
+<!-- Advisor Kural Section -->
+
+
+<!-- Kural Section -->
+<div class="container my-5 py-5" style="background-color:#f4e1c1; border-radius:15px;">
+    {% for kural in kurals %}
+    <div class="row mb-5 align-items-center">
+        <!-- English Kural -->
+        <div class="col-md-6">
+            <div >
+                <p style="font-size:1.4rem; color:#333; line-height:1.8; font-weight:500;">
+                    {{ kural.english_kural }}
+                </p>
+            </div>
+        </div>
+
+        <!-- Tamil Kural -->
+        <div class="col-md-6">
+            <div >
+                <p style="font-size:1.4rem; color:#333; line-height:1.8; font-weight:500;">
+                    {{ kural.tamil_kural }}
+                </p>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p class="text-center text-muted" style="font-size:1.2rem;">No advisor kurals added yet.</p>
+    {% endfor %}
+</div>
+
+
+
+
+<div class="container my-5 text-center">
+    <div class="d-flex align-items-center justify-content-center gap-3 mb-4">
+        <img src="{% static 'learn/blue bee 4.png' %}" alt="Logo" style="width:60px; height:60px;">
+        <h2 style="font-size:2.5rem; font-weight:700; color:red; margin:0;">
+            Advisor Containers
+        </h2>
+    </div>
+    <p style="font-size:20px; color:#1d7d8e;">Our advisors and inspirations presented beautifully.</p>
+</div>
+
+<div class="container my-5">
+    <div class="row g-4">
+        {% for item in containers %}
+        <div class="col-lg-3 col-md-4 col-sm-6">
+            <div class="card shadow-sm h-100 text-center border-0" style="border-radius:15px;">
+                {% if item.image %}
+                <img src="{{ item.image.url }}" class="card-img-top" style="height:200px; object-fit:cover; border-top-left-radius:15px; border-top-right-radius:15px;">
+                {% else %}
+                <img src="{% static 'learn/default.jpg' %}" class="card-img-top" style="height:200px; object-fit:cover; border-top-left-radius:15px; border-top-right-radius:15px;">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title" style="color:#df0fa4; font-weight:bold;">{{ item.topic }}</h5>
+                    <p class="card-text" style="color:#333;">{{ item.subtopic }}</p>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-center text-muted">No containers added yet. Add from Admin Panel.</p>
+        {% endfor %}
+    </div>
+</div>
+</div>
+</div>
+
+{% endblock %}
