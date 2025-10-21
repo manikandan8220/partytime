@@ -11,43 +11,18 @@
 </head>
 <body>
 <style>
+
+  /* 🌈 Navbar Background Section */
   body {
     margin: 0;
-    min-height: 100vh;
-    font-family: 'Poppins', sans-serif;
-    overflow-x: hidden;
-    background: linear-gradient(to bottom, #87CEEB, #ffffff);
-  }
-
-  /* ☁️ Cloud container */
-  .clouds-container {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 25vh;
-    overflow: hidden;
-    z-index: 0; /* behind navbar */
-    pointer-events: none;
-  }
-
-  .cloud {
-    position: absolute;
-    background: #fff;
-    border-radius: 50px;
-    opacity: 0.85;
-    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
-    animation: floatClouds linear infinite;
-  }
-
-  /* Cloud sizes */
-  .cloud-small { width: 80px; height: 50px; top: 10%; animation-duration: 60s; }
-  .cloud-medium { width: 150px; height: 80px; top: 20%; animation-duration: 90s; }
-  .cloud-large { width: 250px; height: 120px; top: 5%; animation-duration: 120s; }
-
-  @keyframes floatClouds {
-    0% { transform: translateX(-300px); }
-    100% { transform: translateX(110vw); }
+    background: url("{% static 'learn/cloud base 4 advisors.png' %}"),
+                url("{% static 'learn/cloud base party time.png' %}"),
+                url("{% static 'learn/bg3.png' %}"),
+                url("{% static 'learn/bg4.png' %}");
+    background-repeat: no-repeat, no-repeat, no-repeat, no-repeat;
+    background-position: top left, top right, bottom left, bottom right;
+    background-size: 250px, 250px, 250px, 250px;
+    background-color: #efefef; /* fallback color */
   }
 
   /* 🌈 Navbar */
@@ -58,10 +33,14 @@
     border-radius: 20px;
     box-shadow: 0 6px 15px rgba(0,0,0,0.25);
     padding: 0.8rem 1rem;
-    z-index: 1; /* above clouds */
+    position: relative;
+    z-index: 10;
   }
 
-  .navbar-brand img { height: 60px; max-height: 10vh; }
+  .navbar-brand img {
+    height: 60px;
+    max-height: 10vh;
+  }
 
   .navbar-custom .nav-link {
     position: relative;
@@ -118,34 +97,43 @@
 
   /* Responsive */
   @media (max-width: 992px) {
-    .navbar-custom { width: 95%; border-radius: 15px; padding: 0.6rem 1rem; }
-    .navbar-nav { text-align: center; background: #ff2b7d; border-radius: 10px; margin-top: 10px; padding: 10px 0; }
+    .navbar-custom {
+      width: 95%;
+      border-radius: 15px;
+      padding: 0.6rem 1rem;
+    }
+    .navbar-nav {
+      text-align: center;
+      background: #ff2b7d;
+      border-radius: 10px;
+      margin-top: 10px;
+      padding: 10px 0;
+    }
     .nav-item { margin: 5px 0; }
     .btn-connect { margin-top: 8px; }
     .navbar-brand img { height: 50px; }
   }
 
   @media (max-width: 576px) {
-    .navbar-custom { width: 100%; border-radius: 0; margin: 0; }
+    .navbar-custom {
+      width: 100%;
+      border-radius: 0;
+      margin: 0;
+    }
     .navbar-brand img { height: 40px; }
     .btn-connect { padding: 6px 10px; font-size: 0.9rem; }
     .navbar-custom .nav-link { font-size: 0.95rem; }
   }
 
-  /* Add top margin so content is not hidden behind clouds */
-  .page-content { margin-top: 30vh; padding: 2rem; }
+  .page-content {
+    margin-top: 10vh;
+    padding: 2rem;
+  }
+
+
 </style>
 </head>
 <body>
-
-<!-- ☁️ Clouds -->
-<div class="clouds-container">
-  <div class="cloud cloud-small" style="left: -150px;"></div>
-  <div class="cloud cloud-medium" style="left: -300px;"></div>
-  <div class="cloud cloud-large" style="left: -500px;"></div>
-  <div class="cloud cloud-small" style="left: -800px;"></div>
-  <div class="cloud cloud-medium" style="left: -1000px;"></div>
-</div>
 
 <!-- 🌈 Navbar -->
 <nav class="navbar navbar-expand-lg navbar-custom shadow-sm">
@@ -173,6 +161,8 @@
     </div>
   </div>
 </nav>
+
+
 
 
   {% block content %}{% endblock %}

@@ -3,91 +3,174 @@
 
 {% block content %}
 
-<div class="container my-5 position-relative">
-
-  {% if section %}
-  <!-- Section Title with Left & Right Decorative Images -->
-  <div class="d-flex justify-content-center align-items-center flex-wrap mb-5 position-relative">
-
-    <!-- Left Decorative Image -->
-    <div class="position-absolute start-0 top-50 translate-middle-y">
-      <img src="{% static 'learn/orange bee 3.png' %}" 
-           alt="Left Image"
-           style="width:140px; height:140px; object-fit:contain;">
-    </div>
-
-    <!-- Center Title -->
-    <div class="text-center mx-4">
-      <p style="color:#e60e0e; font-size:34px; line-height:1.6; margin:0; font-weight:700;">
-        {{ section.subtitle }}
-      </p>
-      <span style="display:block; width:120px; height:5px; background:#f02506; margin:10px auto 0; border-radius:3px;"></span>
-    </div>
-
-    <!-- Right Decorative Image -->
-    <div class="position-absolute end-0 top-50 translate-middle-y">
-      <img src="{% static 'learn/pink kite header.png' %}" 
-           alt="Right Image"
-           style="width:140px; height:140px; object-fit:contain;">
-    </div>
-
+{% if section %}
+<div style="width: 100%;" class="d-flex justify-content-between align-items-center mb-5 flex-wrap position-relative">
+  
+  <!-- Left Side Images -->
+  <div class="d-flex align-items-center">
+    <!-- First Image (Tuck + Float) -->
+    <img src="{% static 'learn/sun header part.png' %}" 
+         alt="Left Image 1"
+         class="decor-image float-tuck-left me-2">
+    <!-- Second Image (Static) -->
+    <img src="{% static 'learn/orange bee 3.png' %}" 
+         alt="Left Image 2"
+         class="decor-image-static">
   </div>
-  {% endif %}
 
-  <!-- Items Cards in 3 Columns -->
-  <div class="row g-4 justify-content-center">
-    {% for item in items %}
-      <div class="col-lg-4 col-md-6 col-sm-12">
-        <div class="card shadow-lg border rounded-4 h-100 text-center p-4" 
-             style="border:2px solid #d4f8cc; min-height:450px; transition: transform 0.3s; cursor:pointer;">
-             
-          {% if item.image %}
-            <img src="{{ item.image.url }}" class="img-fluid rounded mb-3" 
-                 style="height:250px; width:100%; object-fit:cover; border-radius:14px;">
-          {% endif %}
+  <!-- Center Title + Underline -->
+  <div class="text-center mx-3">
+    <p class="section-subtitle">
+      {{ section.subtitle }}
+    </p>
+    <span class="section-underline"></span>
+  </div>
 
-          <h5 style="color:#0a0b0b; font-weight:700; font-size:1.4rem;">{{ item.name }}</h5>
-          <p style="color:#444; font-size:1.05rem;">{{ item.description }}</p>
+  <!-- Right Side Image (Tuck + Float) -->
+  <div>
+    <img src="{% static 'learn/activities animation.png' %}" 
+         alt="Right Image"
+         class="decor-image float-tuck-right">
+  </div>
+</div>
 
-        </div>
+<style>
+/* Common sizes and styles */
+.decor-image, .decor-image-static {
+  object-fit: contain;
+}
+
+/* Floating + Tuck Animations */
+.decor-image.float-tuck-left,
+.decor-image.float-tuck-right {
+  width: 120px;
+  height: 120px;
+  opacity: 0;
+  animation: floatTuck 3s ease-in-out forwards infinite alternate;
+}
+
+/* Assign specific keyframes */
+.decor-image.float-tuck-left { animation-name: tuckFloatLeft; }
+.decor-image.float-tuck-right { animation-name: tuckFloatRight; }
+
+/* Static Image */
+.decor-image-static {
+  width: 120px;
+  height: 120px;
+}
+
+/* Subtitle */
+.section-subtitle {
+  color:#e60e0e; 
+  font-size:34px; 
+  line-height:1.4; 
+  margin:0; 
+  font-weight:700;
+}
+
+/* Underline */
+.section-underline {
+  display:block; 
+  width:120px; 
+  height:5px; 
+  background:#f02506; 
+  margin:8px auto 0; 
+  border-radius:3px;
+}
+
+/* Tuck + Float Keyframes */
+@keyframes tuckFloatLeft {
+  0% { transform: translate(-50px, 10px); opacity: 0; }
+  30% { transform: translate(0, 0); opacity: 1; }
+  50% { transform: translate(0, -15px); opacity: 1; }
+  100% { transform: translate(0, 0); opacity: 1; }
+}
+
+@keyframes tuckFloatRight {
+  0% { transform: translate(50px, 10px); opacity: 0; }
+  30% { transform: translate(0, 0); opacity: 1; }
+  50% { transform: translate(0, -15px); opacity: 1; }
+  100% { transform: translate(0, 0); opacity: 1; }
+}
+
+/* Responsive adjustments */
+@media(max-width:992px){
+  .decor-image, .decor-image-static { width:100px; height:100px; }
+  .section-subtitle { font-size:28px; }
+  .section-underline { width:90px; height:4px; }
+}
+
+@media(max-width:768px){
+  .d-flex { flex-wrap: wrap; justify-content: center; text-align:center; }
+  .decor-image, .decor-image-static { width:80px; height:80px; margin-bottom:10px; }
+  .section-subtitle { font-size:24px; }
+  .section-underline { width:70px; height:4px; }
+}
+</style>
+{% endif %}
+
+<!-- Items Cards in Responsive Columns -->
+
+
+<div style="width: 100%;" class="row g-4 justify-content-center my-5">
+  {% for item in items %}
+  <div class="col-lg-4 col-md-6 col-sm-12 d-flex justify-content-center">
+    <div class="card shadow-sm border rounded-4 text-center p-3"
+         style="border:2px solid #d4f8cc; min-height:380px; max-width:320px; transition: transform 0.3s; cursor:pointer;">
+
+      {% if item.image %}
+        <img src="{{ item.image.url }}" class="img-fluid rounded mb-3" 
+             style="height:200px; width:100%; object-fit:cover; border-radius:12px;">
+      {% endif %}
+
+      <h5 style="color:#0a0b0b; font-weight:700; font-size:1.25rem; margin-bottom:0.5rem;">
+        {{ item.name }}
+      </h5>
+      <p style="color:#444; font-size:1rem; margin-bottom:0;">
+        {{ item.description }}
+      </p>
+
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+
+<!-- Activities Section -->
+ 
+<div class="container my-5 py-5" style="background:#f4e0c3; border-radius:20px; padding:40px 30px; box-shadow:0 8px 20px rgba(0,0,0,0.1);">
+  <div class="row g-4">
+    {% for activity in activities %}
+      <!-- Tamil Column -->
+      <div class="col-md-6">
+        <h4 class="activity-title-tamil">{{ activity.title_ta }}</h4>
+        <p class="activity-desc-tamil">{{ activity.description_ta }}</p>
+      </div>
+
+      <!-- English Column -->
+      <div class="col-md-6">
+        <h4 class="activity-title-en">{{ activity.title_en }}</h4>
+        <p class="activity-desc-en">{{ activity.description_en }}</p>
+        {% if activity.image_en %}
+        <img src="{{ activity.image_en.url }}" class="img-fluid rounded shadow-sm" 
+             style="max-width:100%; height:auto; border-radius:15px; margin-top:15px;">
+        {% endif %}
       </div>
     {% endfor %}
   </div>
-
 </div>
 
-<!-- Activities Section -->
-<div class="container my-5 py-5" style="background:#f4e0c3; border-radius:20px; padding:40px 30px; box-shadow:0 8px 20px rgba(0,0,0,0.1);">
+<style>
+/* Activities Section Styling */
+.activity-title-tamil { font-size:2rem; font-weight:700; color:#b34700; margin-bottom:15px; }
+.activity-desc-tamil { font-size:1.2rem; line-height:1.8; color:#4b2e2e; }
+.activity-title-en { font-size:2rem; font-weight:700; color:#2e4b47; margin-bottom:15px; }
+.activity-desc-en { font-size:1.2rem; line-height:1.8; color:#333; }
 
-    <div class="row g-4">
-        {% for activity in activities %}
-        <!-- Tamil Column -->
-        <div class="col-md-6">
-            <h4 style="font-size:2rem; font-weight:700; color:#b34700; margin-bottom:15px;">
-                {{ activity.title_ta }}
-            </h4>
-            <p style="font-size:1.2rem; line-height:1.8; color:#4b2e2e;">
-                {{ activity.description_ta }}
-            </p>
-        </div>
-
-        <!-- English Column -->
-        <div class="col-md-6">
-            <h4 style="font-size:2rem; font-weight:700; color:#2e4b47; margin-bottom:15px;">
-                {{ activity.title_en }}
-            </h4>
-            <p style="font-size:1.2rem; line-height:1.8; color:#333;">
-                {{ activity.description_en }}
-            </p>
-            {% if activity.image_en %}
-            <img src="{{ activity.image_en.url }}" class="img-fluid rounded shadow-sm" 
-                 style="max-width:100%; height:auto; border-radius:15px; margin-top:15px;">
-            {% endif %}
-        </div>
-        {% endfor %}
-    </div>
-
-</div>
+@media(max-width:768px){
+  .activity-title-tamil, .activity-title-en { font-size:1.6rem; }
+  .activity-desc-tamil, .activity-desc-en { font-size:1rem; line-height:1.5; }
+}
+</style>
 
 {% endblock %}
-

@@ -3,30 +3,134 @@
 
 {% block content %}
 
-<!-- 🎉 Top Images -->
-<div class="container text-center mt-4">
-    <div class="row">
-        <div class="col-md-6 left-slide">
-            <img src="{% static 'learn/sta1-removebg-preview.png' %}" alt="Left Image"
-                 class="img-fluid rounded shadow" style="width: 15%; max-width: 500px;">
+<div class="party-section my-5">
+  <div class="container text-center position-relative">
+    <div class="row align-items-center justify-content-center">
+
+      <!-- 🌸 Left Image -->
+      <div class="col-md-3 d-flex justify-content-center mb-3 mb-md-0 left-slide">
+        <img src="{% static 'learn/partof-1.png' %}" 
+             alt="Left Decoration" 
+             class="party-img img-fluid">
+      </div>
+
+      <!-- 🎉 Center Title + Icon -->
+      <div class="col-md-6 d-flex flex-column justify-content-center align-items-center fade-in">
+        <div class="d-flex justify-content-center align-items-center flex-wrap mb-3">
+          <div class="me-3">
+            <img src="{% static 'learn/orange bee 3.png' %}" 
+                 alt="Party Icon" 
+                 class="party-icon img-fluid">
+          </div>
+          <div>
+            <h2 class="party-title mb-0">Party Time</h2>
+            <span class="underline"></span>
+          </div>
         </div>
-        <div class="col-md-6 right-slide">
-            <img src="{% static 'learn/sta2-removebg-preview.png' %}" alt="Right Image"
-                 class="img-fluid rounded shadow" style="width:15%; max-width: 500px;">
-        </div>
+      </div>
+
+      <!-- 🌸 Right Image -->
+      <div class="col-md-3 d-flex justify-content-center mb-3 mb-md-0 right-slide">
+        <img src="{% static 'learn/partof-2.png' %}" 
+             alt="Right Decoration" 
+             class="party-img img-fluid">
+      </div>
+
     </div>
+  </div>
 </div>
 
-<!-- 🎈 Party Time Title + Icon -->
-<div class="container my-5 text-center d-flex justify-content-center align-items-center flex-wrap">
-    <div class="me-3">
-        <img src="{% static 'learn/orange bee 3.png' %}" alt="Party Icon" style="width:60px; height:60px; object-fit:contain;">
-    </div>
-    <div>
-        <h2 class="mb-0" style="font-weight:700; color:#e60e06;">Party Time</h2>
-        <span style="display:block; width:80px; height:4px; background:#f52100; margin:6px auto 0;"></span>
-    </div>
-</div>
+<style>
+/* 🎈 General Section Styling */
+.party-section {
+  background: transparent;
+  overflow: hidden;
+}
+
+.party-img {
+  max-width: 100px;
+  width: 100%;
+  height: auto;
+  background: transparent !important;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15));
+  transition: transform 0.4s ease, filter 0.4s ease;
+}
+.party-img:hover {
+  transform: scale(1.08);
+  filter: drop-shadow(0 6px 12px rgba(0,0,0,0.25));
+}
+
+.party-icon {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+  background: transparent !important;
+  filter: drop-shadow(0 3px 6px rgba(0,0,0,0.2));
+}
+
+.party-title {
+  font-weight: 700;
+  color: #e60e06;
+  font-size: 2rem;
+  letter-spacing: 0.5px;
+}
+
+.underline {
+  display: block;
+  width: 80px;
+  height: 4px;
+  background: #f52100;
+  margin: 6px auto 0;
+  border-radius: 10px;
+}
+
+/* ✨ Animations */
+@keyframes slideInLeft {
+  from { transform: translateX(-100px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.left-slide {
+  animation: slideInLeft 1s ease forwards;
+}
+
+.right-slide {
+  animation: slideInRight 1s ease forwards;
+}
+
+.fade-in {
+  animation: fadeIn 1.2s ease forwards;
+}
+
+/* 📱 Responsive Design */
+@media (max-width: 768px) {
+  .party-img {
+    max-width: 80px;
+  }
+  .party-icon {
+    width: 50px;
+    height: 50px;
+  }
+  .party-title {
+    font-size: 1.6rem;
+  }
+  .underline {
+    width: 60px;
+  }
+}
+</style>
+
+
 
 <!-- 🥳 Party Items Cards with Tuck Animation -->
 <div class="container my-4">

@@ -3,33 +3,126 @@
 
 {% block content %}
 
-<div class="container my-5">
+<div class="advisor-section py-5">
+  <div class="container position-relative text-center">
 
-    <!-- 🔹 Row 1: Header Image + Title -->
-    <div class="d-flex align-items-center justify-content-center gap-4 mb-4 flex-wrap">
-        <img src="{% static 'learn/pink bee 5.png' %}" 
-             alt="Main" 
-             style="width:80px; height:80px; border-radius:10px; object-fit:cover;">
-        <h4 style="color:#ed1313; font-weight:600; margin:0; font-size:1.8rem;">
-            Board Of Advisors
-        </h4>
-    </div>
+    <div class="row align-items-center justify-content-center">
 
-    <!-- 🔹 Row 2: Text + Inline Image -->
-    <div class="d-flex justify-content-center align-items-center flex-wrap gap-4 mb-5">
-        <!-- Text -->
-        <p style="font-size:25px; color:#1fa0ac; line-height:1.8; margin:0; max-width:600px; text-align:center;">
-           "The Advisor's role is to fully manage <br>
-            out of the trees to see the forest."
+      <!-- Left Image -->
+      <div class="col-md-3 d-flex justify-content-start left-slide">
+        <img src="{% static 'learn/sun header part.png' %}" 
+             alt="Left Advisor" 
+             class="advisor-img img-fluid">
+      </div>
+
+      <!-- Center Text -->
+      <div class="col-md-6 d-flex flex-column align-items-center center-text">
+        <h2 class="advisor-title">Board of Advisors</h2>
+        <p class="advisor-quote">
+          “The Advisor’s role is to pull management out<br>
+          of the trees to see the forest.”
         </p>
+      </div>
 
-        <!-- Image next to text -->
+      <!-- Right Image -->
+      <div class="col-md-3 d-flex justify-content-end right-slide">
         <img src="{% static 'learn/advisors animation.png' %}" 
-             alt="Side Image"
-             style="width:150px; height:auto; border-radius:15px; box-shadow:0 4px 8px rgba(0,0,0,0.2); object-fit:cover;">
+             alt="Right Advisor" 
+             class="advisor-img img-fluid">
+      </div>
+
     </div>
+  </div>
+</div>
+
+<style>
+/* 🌿 General Section Styling */
+.advisor-section {
+  background: transparent;
+  position: relative;
+  overflow: hidden;
+}
+
+.advisor-img {
+  width: 130px;
+  height: auto;
+  background: transparent !important;
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,0.15));
+  transition: transform 0.4s ease;
+}
+.advisor-img:hover {
+  transform: scale(1.05);
+}
+
+.advisor-title {
+  color: #ed147d;
+  font-weight: 700;
+  font-size: 2rem;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  margin-bottom: 20px;
+}
+
+.advisor-quote {
+  color: #006b77;
+  font-size: 1.5rem;
+  font-weight: 500;
+  max-width: 600px;
+  line-height: 1.6;
+  margin: 0 auto;
+}
+
+/* ✨ Animations */
+@keyframes slideInLeft {
+  from {transform: translateX(-100px); opacity: 0;}
+  to {transform: translateX(0); opacity: 1;}
+}
+@keyframes slideInRight {
+  from {transform: translateX(100px); opacity: 0;}
+  to {transform: translateX(0); opacity: 1;}
+}
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+.left-slide {
+  animation: slideInLeft 1s ease forwards;
+}
+.right-slide {
+  animation: slideInRight 1s ease forwards;
+}
+.center-text {
+  animation: fadeIn 1.2s ease forwards;
+}
+
+/* 📱 Responsive Design */
+@media (max-width: 768px) {
+  .advisor-img {
+    width: 100px;
+  }
+  .advisor-title {
+    font-size: 1.6rem;
+  }
+  .advisor-quote {
+    font-size: 1.2rem;
+    max-width: 90%;
+  }
+}
+</style>
+
+
+
+
+
+
+
+
+
 
     <!-- 🔹 Advisor Kural Section -->
+
+
     <div class="container my-5 py-5" style="background-color:#f4e1c1; border-radius:15px;">
         {% for kural in kurals %}
         <div class="row mb-5 align-items-center">
@@ -53,6 +146,7 @@
     </div>
 
     <!-- 🔹 Advisor Containers Title -->
+
     <div class="container my-5 text-center">
         <div class="d-flex align-items-center justify-content-center gap-3 mb-4 flex-wrap">
             <img src="{% static 'learn/blue bee 4.png' %}" alt="Logo" style="width:60px; height:60px;">
@@ -64,6 +158,7 @@
     </div>
 
     <!-- 🔹 Advisor Cards -->
+
     <div class="container my-5">
         <div class="row g-4">
             {% for item in containers %}
@@ -85,7 +180,6 @@
             {% endfor %}
         </div>
     </div>
-
 </div>
 
 {% endblock %}
