@@ -4,22 +4,68 @@
 {% block content %}
 
 <!-- 🎯 Donate Page Title + Logo -->
-<div class="container my-5 text-center">
-    <div class="d-flex align-items-center justify-content-center gap-3 mb-3 flex-wrap">
-        <h2 style="font-size: 2.5rem; font-weight: 700; color: #f61919; margin:0;">
-            Donate
-        </h2>
-        <img src="{% static 'learn/yellow bee 7.png' %}" 
-             alt="Logo"
-             style="width:80px; height:80px; object-fit:contain;">
-    </div>
-    <p style="font-size:25px; color:#159bbd; max-width:800px; margin:0 auto;">
-        Let us all come together to make our children <br>
-        aspire and prosper. For a better future!
+
+
+<div class="container my-5 position-relative text-center">
+
+  <!-- Left Image (Animated) -->
+  <img src="{% static 'learn/sun header part.png' %}" 
+       alt="Left Image" 
+       class="position-absolute slide-left" 
+       style="left:0; top:50%; transform: translateY(-50%); width:120px; height:850px; object-fit:contain;">
+
+  <!-- Right Image (Animated, Far Right) -->
+  <img src="{% static 'learn/donate animations.png' %}" 
+       alt="Right Image" 
+       class="position-absolute slide-right" 
+       style="right:0; top:50%; transform: translateY(-50%); width:120px; height:120px; object-fit:contain;">
+
+  <!-- Heading + Underline + Subtitle -->
+  <div style="display:inline-block; position:relative; z-index:1;">
+
+    <!-- Heading -->
+    <h2 style="font-size: 2.5rem; font-weight: 700; color: #f61919; margin:0; position:relative;">
+      Donate
+      <!-- Underline -->
+      <span style="display:block; width:60px; height:4px; background-color:#df0fa4; margin:5px auto 0;"></span>
+    </h2>
+
+    <!-- Subtitle -->
+    <p style="font-size:25px; color:#159bbd; max-width:800px; margin:20px auto 0;">
+      Let us all come together to make our children <br>
+      aspire and prosper. For a better future!
     </p>
+  </div>
+
 </div>
 
+<style>
+/* Slide-in animation for left image */
+@keyframes slideInLeft {
+  0% { transform: translateX(-200px) translateY(-50%); opacity: 0; }
+  100% { transform: translateX(0) translateY(-50%); opacity: 1; }
+}
+
+/* Slide-in animation for right image */
+@keyframes slideInRight {
+  0% { transform: translateX(200px) translateY(-50%); opacity: 0; }
+  100% { transform: translateX(0) translateY(-50%); opacity: 1; }
+}
+
+.slide-left {
+  animation: slideInLeft 1s ease-out forwards;
+}
+
+.slide-right {
+  animation: slideInRight 1s ease-out forwards;
+}
+</style>
+
+
+
 <!-- 🔹 Comment / Card Section -->
+
+
 <div class="container my-5 py-5">
     <div class="row g-4 justify-content-center">
         {% for comment in comments %}
@@ -33,9 +79,44 @@
                     {{ comment.subcontent }}
                 </p>
                 {% if comment.image %}
-                <img src="{{ comment.image.url }}" alt="{{ comment.title }}"
-                     class="img-fluid rounded shadow-sm mx-auto"
-                     style="max-height:300px; width:auto; object-fit:cover; border-radius:10px;">
+                <div style="
+                    background-image: url('{% static "learn/cloud base 20 advisors.png" %}');
+                    background-size: cover;         
+                    background-position: center;     
+                    background-repeat: no-repeat;    
+                    padding: 25px;                  
+                    border-radius: 15px;             
+                    display: flex;                   
+                    justify-content: center;         
+                    align-items: center;
+                    box-shadow: 0 6px 12px rgba(0,0,0,0.1); 
+                    margin-bottom: 20px;
+                    ">
+                    {% if comment.image %}
+                        <img src="{{ comment.image.url }}" 
+                            alt="{{ comment.title }}"
+                            class="img-fluid shadow-sm"
+                            style="
+                            max-height: 300px; 
+                            width: auto; 
+                            object-fit: cover; 
+                            border-radius: 10px;
+                            display: block;
+                            ">
+                    {% else %}
+                        <img src="{% static 'learn/default.jpg' %}" 
+                            alt="Default" 
+                            class="img-fluid shadow-sm"
+                            style="
+                            max-height: 300px; 
+                            width: auto; 
+                            object-fit: cover; 
+                            border-radius: 10px;
+                            display: block;
+                            ">
+                    {% endif %}
+                    </div>
+
                 {% endif %}
             </div>
         </div>
@@ -44,6 +125,8 @@
 </div>
 
 <!-- 🔹 Advisors Section -->
+
+
 <div class="container my-5 py-5" style="background:#f4e1c1; border-radius:15px;">
     <div class="row">
         {% for advisor in advisors %}
@@ -61,7 +144,11 @@
     </div>
 </div>
 
+
+
 <!-- 🔹 Animated Blocks Section -->
+
+
 <style>
 @keyframes slideFromLeft { 0% { opacity:0; transform: translateX(-100px); } 100% { opacity:1; transform: translateX(0); } }
 @keyframes slideFromRight { 0% { opacity:0; transform: translateX(100px); } 100% { opacity:1; transform: translateX(0); } }

@@ -158,28 +158,64 @@
     </div>
 
     <!-- 🔹 Advisor Cards -->
+<div class="container my-5">
+  <div class="row g-4 justify-content-center">
+    {% for item in containers %}
+    <div class="col-lg-3 col-md-4 col-sm-6">
+      <div class="card shadow-lg h-100 text-center border-0" 
+           style="border-radius: 18px; transition: transform 0.3s ease; cursor: pointer; overflow: hidden;">
+        
+        <!-- 🌄 Image Section -->
+        {% if item.image %}
+          <img src="{{ item.image.url }}" 
+               class="card-img-top" 
+               alt="{{ item.topic }}" 
+               style="height: 200px; object-fit: cover;">
+        {% else %}
+          <img src="{% static 'learn/default.jpg' %}" 
+               class="card-img-top" 
+               alt="Default Image" 
+               style="height: 200px; object-fit: cover;">
+        {% endif %}
 
-    <div class="container my-5">
-        <div class="row g-4">
-            {% for item in containers %}
-            <div class="col-lg-3 col-md-4 col-sm-6">
-                <div class="card shadow-sm h-100 text-center border-0" style="border-radius:15px; transition: transform 0.3s; cursor:pointer;">
-                    {% if item.image %}
-                    <img src="{{ item.image.url }}" class="card-img-top" style="height:200px; object-fit:cover; border-top-left-radius:15px; border-top-right-radius:15px;">
-                    {% else %}
-                    <img src="{% static 'learn/default.jpg' %}" class="card-img-top" style="height:200px; object-fit:cover; border-top-left-radius:15px; border-top-right-radius:15px;">
-                    {% endif %}
-                    <div class="card-body">
-                        <h5 class="card-title" style="color:#df0fa4; font-weight:bold;">{{ item.topic }}</h5>
-                        <p class="card-text" style="color:#333;">{{ item.subtopic }}</p>
-                    </div>
-                </div>
-            </div>
-            {% empty %}
-            <p class="text-center text-muted">No containers added yet. Add from Admin Panel.</p>
-            {% endfor %}
+        <!-- 🧾 Card Content -->
+        <div class="card-body" style="background-color: #fff;">
+          <h5 class="card-title" 
+              style="color: #df0fa4; font-weight: 700; margin-bottom: 15px;">
+              {{ item.topic }}
+          </h5>
+
+          <p class="card-text"
+             style="
+              color: #333;
+              font-size: 1rem;
+              background-image: url('{% static "learn/cloud base 9 activities.png" %}');
+              background-size: cover;
+              width:100%;
+              background-position: center;
+              background-repeat: no-repeat;
+              padding: 18px 20px;
+              border-radius: 12px;
+              display: inline-block;
+              line-height: 1.6;
+              margin-bottom: 0;
+              box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+             ">
+            {{ item.subtopic }}
+          </p>
         </div>
+      </div>
     </div>
+    {% empty %}
+      <p class="text-center text-muted mt-4">No containers added yet. Add from Admin Panel.</p>
+    {% endfor %}
+  </div>
+</div>
+
+
+
+
+
 </div>
 
 {% endblock %}

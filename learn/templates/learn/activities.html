@@ -55,8 +55,8 @@
 
 /* Static Image */
 .decor-image-static {
-  width: 120px;
-  height: 120px;
+  width: 420px;
+  height: 190px;
 }
 
 /* Subtitle */
@@ -126,7 +126,19 @@
       <h5 style="color:#0a0b0b; font-weight:700; font-size:1.25rem; margin-bottom:0.5rem;">
         {{ item.name }}
       </h5>
-      <p style="color:#444; font-size:1rem; margin-bottom:0;">
+     <p style="
+        color: #444;
+        font-size: 1rem;
+        margin-bottom: 0;
+        background-image: url('{% static "learn/cloud base 1 our story.png" %}');
+        background-size: cover;         
+        background-position: center;   
+        background-repeat: no-repeat;   
+        padding: 20px 25px;             
+        border-radius: 12px;            
+        display: inline-block;         
+        line-height: 1.6;              
+      ">
         {{ item.description }}
       </p>
 

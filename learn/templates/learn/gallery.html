@@ -4,20 +4,56 @@
 {% block content %}
 
 <!-- 🌸 Gallery Title -->
-<div class="container my-5 text-center">
-    <div class="d-flex align-items-center justify-content-center gap-3 mb-3 flex-wrap">
-        <h2 style="font-size: 2.5rem; font-weight: 700; color: red; margin:0; position: relative;">
-            Gallery
-            <span style="display: block; width: 60px; height: 4px; background-color: #df0fa4; margin: 5px auto 0;"></span>
-        </h2>
-        <img src="{% static 'learn/blue bee 4.png' %}" alt="Logo" style="width:60px; height:60px; object-fit: contain;">
-    </div>
-    <p class="mt-3" style="font-size: 1.25rem; color: #1d7d8e;">
-        "A beautiful life is a collection of <br> unforgettable moments"
+<div class="container my-5 position-relative text-center">
+  
+  <!-- Left Image -->
+  <img src="{% static 'learn/sun header part.png' %}" 
+       alt="Left Image" 
+       class="position-absolute slide-left" 
+       style="left:0; top:50%; transform: translateY(-50%); width:150px; height:850px; object-fit: contain;">
+
+  <!-- Right Image -->
+  <img src="{% static 'learn/gallery animation.png' %}" 
+       alt="Right Image" 
+       class="position-absolute slide-right" 
+       style="right:0; top:50%; transform: translateY(-50%); width:120px; height:120px; object-fit: contain;">
+
+  <!-- Heading + Underline + Subtitle -->
+  <div>
+    <h2 style="font-size: 2.5rem; font-weight: 700; color: red; margin:0; position: relative;">
+      Gallery
+      <span style="display: block; width: 60px; height: 4px; background-color: #df0fa4; margin: 5px auto 0;"></span>
+    </h2>
+    <p style="font-size: 1.25rem; color: #1d7d8e; margin-top:10px;">
+      "A beautiful life is a collection of <br> unforgettable moments"
     </p>
+  </div>
 </div>
 
+<style>
+/* Slide-in animations */
+@keyframes slideInLeft {
+  0% { transform: translateX(-200px) translateY(-50%); opacity: 0; }
+  100% { transform: translateX(0) translateY(-50%); opacity: 1; }
+}
+
+@keyframes slideInRight {
+  0% { transform: translateX(200px) translateY(-50%); opacity: 0; }
+  100% { transform: translateX(0) translateY(-50%); opacity: 1; }
+}
+
+.slide-left {
+  animation: slideInLeft 1s ease-out forwards;
+}
+
+.slide-right {
+  animation: slideInRight 1s ease-out forwards;
+}
+</style>
+
+
 <!-- 📜 Content Section: Tamil + English -->
+
 <div class="container my-5 py-5" style="background:#f4e1c1; border-radius:15px;">
     <div class="row mt-3">
         <!-- Tamil Content -->
@@ -35,6 +71,7 @@
 </div>
 
 <!-- 🏗 Foundation Stone Laying -->
+
 <div class="container my-5 text-center">
     <div class="d-flex align-items-center justify-content-center gap-3 mb-2 flex-wrap">
         <img src="{% static 'learn/green bee 4.png' %}" alt="Logo" style="width:60px; height:60px;">
@@ -61,6 +98,7 @@
 </div>
 
 <!-- 📷 Image Containers -->
+
 <div class="container my-5 text-center">
     <span style="display: block; width: 60px; height: 4px; background-color: #df0fa4; margin: 5px auto 20px;"></span>
     <div class="row">
@@ -71,7 +109,22 @@
                 <img src="{{ item.image.url }}" alt="{{ item.title }}" class="img-fluid rounded" style="height:250px; object-fit:cover;">
                 {% endif %}
                 <div class="card-body">
-                    <p style="font-size:1.1rem; color:#333;">{{ item.subcontent }}</p>
+                    <p style="
+                        font-size: 1.1rem;
+                        color: #333;
+                        background-image: url('{% static "learn/cloud base 2 advisors.png" %}');
+                        background-size: cover;        
+                        background-position: center;   
+                        background-repeat: no-repeat;  
+                        padding: 20px 25px;           
+                        border-radius: 12px;          
+                        display: inline-block;         
+                        line-height: 1.6;              
+                        margin-bottom: 10px;
+                        ">
+                        {{ item.subcontent }}
+                        </p>
+
                 </div>
             </div>
         </div>
@@ -80,6 +133,7 @@
 </div>
 
 <!-- 🎬 Additional Videos -->
+
 <div class="container my-5 text-center">
     <span style="display: block; width: 60px; height: 4px; background-color: #df0fa4; margin: 5px auto 20px;"></span>
     {% for item in videos %}
@@ -100,6 +154,8 @@
 </div>
 
 <!-- 📜 Kural Section -->
+
+
 <div class="container my-5 py-5" style="background-color:#f4e1c1; border-radius:15px;">
     {% for kural in kurals %}
     <div class="row mb-5 align-items-center">
